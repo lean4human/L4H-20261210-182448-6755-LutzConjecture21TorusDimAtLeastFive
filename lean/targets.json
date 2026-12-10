@@ -24,6 +24,30 @@
           "value": "若该下界成立，结合 Kühnel–Lassmann 的构造，即可确定从五维起每个维数的环面三角剖分的最小顶点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The restriction includes d = 5 with a lower bound of 63. Equality is permitted. The empty vertex set gives an empty realization, and the nonempty torus excludes it by the homeomorphism premise.",
+        "correspondence": {
+          "conclusion": "The conclusion gives the inclusive natural-number lower bound 2^(d+1) − 1 ≤ n. The triangulation of that size cited in Section 4 supplies an independently known upper bound.",
+          "correspondence": "Every source complex can be relabeled by its actual vertex count and induces the same barycentric topology. Conversely every Lean face family with the two face premises is such a complex, and Nonempty Homeomorph supplies exactly the stated topological condition.",
+          "definitions": "Finite complexes are represented by downward-closed families of faces on Fin n with every singleton present. The realization has the finite barycentric subspace topology, and the torus is the product of d complex unit circles.",
+          "hypotheses": "The dimension restriction and an existing homeomorphism between the standard realization and the product of circles express the source conditions after relabeling the finite vertex set.",
+          "reviewer": "site-review-H6lqz9u4nycwN5EKaSpT0xKbH3govok6DwsRu8cKhgs",
+          "scope": "The assessment concerns the d ≥ 5 topological triangulation statement of Lutz Conjecture 21 as explicitly restated in Lee–Lim–Nevo v1 Section 4. The four-dimensional case and the broader cohomology-ring conjecture have separate entries.",
+          "source_statement": "The frozen manuscript asks whether every finite triangulation of the d-torus in dimension d ≥ 5 has at least 2^(d+1) − 1 vertices. This is the specified restriction of the Section 4 restatement."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses the standard finite sums, finite sets, real and complex spaces, and topological homeomorphisms. The source argument for attainability uses the cited Kühnel–Lassmann construction.",
+        "domains": "Dimensions and vertex counts are natural numbers, vertices are elements of Fin n, and faces are finite subsets of those labels. The natural dimension domain covers all integers at least five.",
+        "evidence": {
+          "audit_sha256": "b4e4b255e8bc952eb28b9ad499b0fee19eea4b0b6be7b16ed557eea35b65bd55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edb6c417a14bc07d7f162dd6947f0cbd288d8e21a190928a53ddf84db67308ef"
+        },
+        "nonvacuity": "The Kühnel–Lassmann construction cited in Section 4 provides a finite torus triangulation for each permitted dimension, with exactly the proposed lower-bound number of vertices.",
+        "preparer": "site-publication-4e645eed56f35f1d19615da8aaef8169ef9a14a6",
+        "reviewer": "site-review-H6lqz9u4nycwN5EKaSpT0xKbH3govok6DwsRu8cKhgs",
+        "source_sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec",
+        "target_digest": "d2494971c534639eed9d366f9e46c924c6c194aa5eb73230f2c402c49eb12a3f"
+      },
       "source": {
         "authors": [
           "Frank H. Lutz"
@@ -34,7 +58,7 @@
         "revision": "4e645eed56f35f1d19615da8aaef8169ef9a14a6",
         "sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2494971c534639eed9d366f9e46c924c6c194aa5eb73230f2c402c49eb12a3f"
     }
   }
