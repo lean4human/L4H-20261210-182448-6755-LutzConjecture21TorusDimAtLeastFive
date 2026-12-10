@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-182448-6755-LutzConjecture21TorusDimAtLeastFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 5$ be an integer and let $K$ be a finite abstract simplicial complex. Suppose that its geometric realization $|K|$ is homeomorphic to the $d$-dimensional torus $T^d=(S^1)^d$. Must the number of vertices of $K$ satisfy\n\n$$\\#V(K)\\ge 2^{d+1}-1\\,?$$",
+          "title": "Vertex minimality of torus triangulations in dimensions at least five",
+          "value": "The lower bound would determine the exact minimum number of vertices in a triangulation of each torus in dimensions five and above, since the Kühnel–Lassmann triangulations attain it."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 5$ 为整数，$K$ 为有限抽象单纯复形。若其几何实现 $|K|$ 与 $d$ 维环面 $T^d=(S^1)^d$ 同胚，那么 $K$ 的顶点数是否必满足\n\n$$\\#V(K)\\ge 2^{d+1}-1\\,?$$",
+          "title": "五维及更高维环面三角剖分的最小顶点数",
+          "value": "若该下界成立，结合 Kühnel–Lassmann 的构造，即可确定从五维起每个维数的环面三角剖分的最小顶点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frank H. Lutz"
+        ],
+        "locator": "Lutz (2005), Conjecture 21, in the dimensions d ≥ 5 of the vertex-minimality statement restated in §4, first paragraph of arXiv:2611.15358v1.",
+        "path": "README.md",
+        "prior_credit": "Lutz conjectured the vertex minimality of the Kühnel–Lassmann triangulations. The Kühnel–Lassmann construction attains the proposed bound in each dimension. Lee, Lim, and Nevo establish the three-dimensional minimum in Theorem A.",
+        "revision": "4e645eed56f35f1d19615da8aaef8169ef9a14a6",
+        "sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec"
+      },
+      "state": "preparing",
+      "target_digest": "d2494971c534639eed9d366f9e46c924c6c194aa5eb73230f2c402c49eb12a3f"
+    }
+  }
 }
