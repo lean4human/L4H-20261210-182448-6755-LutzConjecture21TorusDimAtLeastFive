@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 5$ be an integer and let $K$ be a finite abstract simplicial complex.",
+      "id": "dimension-and-domain",
+      "lean_fragment": "∀ (d n : ℕ) (faces : Set (Finset (Fin n))),\n    5 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set consists of the elements that occur as singleton faces of $K$.",
+      "id": "faces-and-vertex-count",
+      "lean_fragment": "(∀ face ∈ faces, ∀ subface : Finset (Fin n), subface ⊆ face → subface ∈ faces) →\n    (∀ i : Fin n, ({i} : Finset (Fin n)) ∈ faces) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $|K|$ carries the usual topology of the geometric realization",
+      "id": "geometric-realization",
+      "lean_fragment": "abbrev LutzTorus.Realization (n : ℕ) (faces : Set (Finset (Fin n))) : Type :=\n  { x : Fin n → ℝ //\n    (∀ i, 0 ≤ x i) ∧\n    (∑ i : Fin n, x i) = 1 ∧\n    (∃ face ∈ faces, ∀ i : Fin n, i ∉ face → x i = 0) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S^1$ is the unit circle with its Euclidean subspace topology, and $T^d$ carries the product topology.",
+      "id": "torus-and-product-topology",
+      "lean_fragment": "abbrev LutzTorus.Torus (d : ℕ) : Type :=\n  Fin d → ↥(Metric.sphere (0 : ℂ) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that its geometric realization $|K|$ is homeomorphic to the $d$-dimensional torus $T^d=(S^1)^d$.",
+      "id": "homeomorphism-premise",
+      "lean_fragment": "Nonempty (Homeomorph (LutzTorus.Realization n faces) (LutzTorus.Torus d)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the number of vertices of $K$ satisfy\n\n$$\\#V(K)\\ge 2^{d+1}-1\\,?$$",
+      "id": "vertex-lower-bound",
+      "lean_fragment": "2 ^ (d + 1) - 1 ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e645eed56f35f1d19615da8aaef8169ef9a14a6",
+  "reading": {
+    "en": {
+      "contribution": "This entry fixes the d ≥ 5 portion of the vertex-minimality question as a single proposition about finite abstract simplicial complexes and their geometric realizations.",
+      "credit": "Frank H. Lutz conjectured minimality of the Kühnel–Lassmann triangulations. Lee, Lim, and Nevo restate that conjecture in Section 4 and establish the three-dimensional minimum in Theorem A.",
+      "motivation": "The size of a torus triangulation is measured by its number of vertices. An attained universal lower bound would determine the minimum in every dimension covered here.",
+      "statement": "Let $d\\ge 5$ be an integer and let $K$ be a finite abstract simplicial complex. Suppose that its geometric realization $|K|$ is homeomorphic to the $d$-dimensional torus $T^d=(S^1)^d$. Must the number of vertices of $K$ satisfy\n\n$$\\#V(K)\\ge 2^{d+1}-1\\,?$$",
+      "title": "Vertex minimality of torus triangulations in dimensions at least five"
+    },
+    "zh": {
+      "contribution": "本条固定最小性猜想的五维及更高维部分，以有限抽象单纯复形的几何实现和到环面的同胚陈述统一顶点下界。",
+      "credit": "Frank H. Lutz 猜想 Kühnel 与 Lassmann 构造的环面剖分顶点数最少。Lee、Lim 与 Nevo 在第 4 节重述猜想，并以定理 A 确定三维最小值。",
+      "motivation": "环面三角剖分的大小按顶点数衡量。已知构造达到猜想值，若建立普遍下界，即可确定从五维起各维数的最小值。",
+      "statement": "设 $d\\ge 5$ 为整数，$K$ 为有限抽象单纯复形。若其几何实现 $|K|$ 与 $d$ 维环面 $T^d=(S^1)^d$ 同胚，那么 $K$ 的顶点数是否必满足\n\n$$\\#V(K)\\ge 2^{d+1}-1\\,?$$",
+      "title": "五维及更高维环面三角剖分的最小顶点数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-182448-6755-LutzConjecture21TorusDimAtLeastFive",
+  "review_scope": {
+    "boundary_cases": "The restriction includes d = 5 with a lower bound of 63. Equality is permitted. The empty vertex set gives an empty realization, and the nonempty torus excludes it by the homeomorphism premise.",
+    "correspondence": {
+      "conclusion": "The conclusion gives the inclusive natural-number lower bound 2^(d+1) − 1 ≤ n. The triangulation of that size cited in Section 4 supplies an independently known upper bound.",
+      "correspondence": "Every source complex can be relabeled by its actual vertex count and induces the same barycentric topology. Conversely every Lean face family with the two face premises is such a complex, and Nonempty Homeomorph supplies exactly the stated topological condition.",
+      "definitions": "Finite complexes are represented by downward-closed families of faces on Fin n with every singleton present. The realization has the finite barycentric subspace topology, and the torus is the product of d complex unit circles.",
+      "hypotheses": "The dimension restriction and an existing homeomorphism between the standard realization and the product of circles express the source conditions after relabeling the finite vertex set.",
+      "reviewer": "site-review-H6lqz9u4nycwN5EKaSpT0xKbH3govok6DwsRu8cKhgs",
+      "scope": "The assessment concerns the d ≥ 5 topological triangulation statement of Lutz Conjecture 21 as explicitly restated in Lee–Lim–Nevo v1 Section 4. The four-dimensional case and the broader cohomology-ring conjecture have separate entries.",
+      "source_statement": "The frozen manuscript asks whether every finite triangulation of the d-torus in dimension d ≥ 5 has at least 2^(d+1) − 1 vertices. This is the specified restriction of the Section 4 restatement."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses the standard finite sums, finite sets, real and complex spaces, and topological homeomorphisms. The source argument for attainability uses the cited Kühnel–Lassmann construction.",
+    "domains": "Dimensions and vertex counts are natural numbers, vertices are elements of Fin n, and faces are finite subsets of those labels. The natural dimension domain covers all integers at least five.",
+    "nonvacuity": "The Kühnel–Lassmann construction cited in Section 4 provides a finite torus triangulation for each permitted dimension, with exactly the proposed lower-bound number of vertices.",
+    "preparer": "site-publication-4e645eed56f35f1d19615da8aaef8169ef9a14a6",
+    "reviewer": "site-review-H6lqz9u4nycwN5EKaSpT0xKbH3govok6DwsRu8cKhgs",
+    "source_sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec",
+    "target_digest": "d2494971c534639eed9d366f9e46c924c6c194aa5eb73230f2c402c49eb12a3f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frank H. Lutz"
+    ],
+    "locator": "Lutz (2005), Conjecture 21, in the dimensions d ≥ 5 of the vertex-minimality statement restated in §4, first paragraph of arXiv:2611.15358v1.",
+    "path": "README.md",
+    "prior_credit": "Lutz conjectured the vertex minimality of the Kühnel–Lassmann triangulations. The Kühnel–Lassmann construction attains the proposed bound in each dimension. Lee, Lim, and Nevo establish the three-dimensional minimum in Theorem A.",
+    "revision": "4e645eed56f35f1d19615da8aaef8169ef9a14a6",
+    "sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec"
+  },
+  "source_digest": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec",
+  "sources": {
+    "README.md": {
+      "sha256": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The standard realization of a finite abstract simplicial complex in barycentric coordinates. -/\nabbrev LutzTorus.Realization (n : ℕ) (faces : Set (Finset (Fin n))) : Type :=\n  { x : Fin n → ℝ //\n    (∀ i, 0 ≤ x i) ∧\n    (∑ i : Fin n, x i) = 1 ∧\n    (∃ face ∈ faces, ∀ i : Fin n, i ∉ face → x i = 0) }\n\n/-- The product of d copies of the unit circle in the complex plane. -/\nabbrev LutzTorus.Torus (d : ℕ) : Type :=\n  Fin d → ↥(Metric.sphere (0 : ℂ) 1)\n\n/-- Lutz's Conjecture 21 in dimensions at least five. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ) (faces : Set (Finset (Fin n))),\n    5 ≤ d →\n    (∀ face ∈ faces, ∀ subface : Finset (Fin n), subface ⊆ face → subface ∈ faces) →\n    (∀ i : Fin n, ({i} : Finset (Fin n)) ∈ faces) →\n    Nonempty (Homeomorph (LutzTorus.Realization n faces) (LutzTorus.Torus d)) →\n    2 ^ (d + 1) - 1 ≤ n\n",
+    "state": "preparing",
+    "target_digest": "d2494971c534639eed9d366f9e46c924c6c194aa5eb73230f2c402c49eb12a3f"
+  },
+  "target_id": "proposition"
+}

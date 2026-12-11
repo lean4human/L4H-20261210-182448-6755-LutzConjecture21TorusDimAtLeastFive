@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension five is included and the lower bound there is 63. Dimensions at most four are outside this frozen restriction.",
+      "clause": "dimension-and-domain",
+      "conclusion": "The bound is required for each choice of dimension and complex once the face and homeomorphism premises hold.",
+      "definitions": "Fin n supplies n labels. Its collection of finite subsets is finite, so a set of such subsets still describes a finite family.",
+      "dependencies": "Natural-number quantification and the finite face-index type suffice to express the domain. The construction corroborates nonvacuity in the source.",
+      "hypotheses": "5 ≤ d is precisely the dimension condition after identifying integers at least five with the corresponding natural numbers.",
+      "nonvacuity": "The cited Kühnel–Lassmann construction supplies a triangulation in every retained dimension, so the universal family has actual instances.",
+      "quantifiers": "The opening binds every integer dimension at least five and every finite abstract simplicial complex. Lean universally binds d, n and the face family.",
+      "scope_and_credit": "Section 4 of Lee–Lim–Nevo restates Lutz Conjecture 21 in the d ≥ 2 family. The frozen manuscript selects the d ≥ 5 portion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty face is forced by closure whenever a face exists. If n is zero, the realization is empty and the homeomorphism premise fails.",
+      "clause": "faces-and-vertex-count",
+      "conclusion": "The natural number n on the right of the Lean inequality is the number of vertices counted in the statement.",
+      "definitions": "An abstract simplex is represented by a finite set of labels. The singleton faces recover exactly the n actual vertices.",
+      "dependencies": "This presentation uses finite sets and subset inclusion. Reindexing the barycentric coordinates identifies the realizations after relabeling.",
+      "hypotheses": "The two implications require downward closure and membership of every singleton. Every finite abstract complex on its actual vertex set can be relabeled to satisfy them.",
+      "nonvacuity": "Transporting the face family of a finite torus triangulation along a bijection to Fin n supplies these premises with the original vertex count.",
+      "quantifiers": "Closure is checked for each face and each of its subsets. Singleton membership is checked for every label in Fin n.",
+      "scope_and_credit": "The complete one-skeleton in Section 4 is a property of the Kühnel–Lassmann witness. The Lean premises range over every simplicial face family satisfying the basic axioms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty face contributes no points because its coordinates all vanish. A singleton face contributes the point whose coordinate there is one.",
+      "clause": "geometric-realization",
+      "conclusion": "The first argument of Homeomorph represents the same underlying topological space as the usual realization named in the manuscript.",
+      "definitions": "The realization is the union of the standard barycentric simplices, with real nonnegative coordinates, sum one and support contained in a face.",
+      "dependencies": "The finite real function space has the product topology. The subtype topology is the usual subspace topology for the finite barycentric realization.",
+      "hypotheses": "Coordinates vanish off some face of K. The support is a subface of that face and belongs to the family by downward closure.",
+      "nonvacuity": "A singleton face immediately gives a realization point, and a torus triangulation gives a whole realization with the required homeomorphism.",
+      "quantifiers": "For a fixed label set and face family all coordinate functions satisfying the three conditions are included. The supporting face may depend on the point.",
+      "scope_and_credit": "The use of standard barycentric coordinates implements the geometric realization in the frozen source and preserves its topological triangulation scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 5 the function type has five independent circle coordinates. The ambient definition also makes sense in excluded dimensions.",
+      "clause": "torus-and-product-topology",
+      "conclusion": "The second argument of Homeomorph represents T^d, the d-fold product (S^1)^d shown in the statement.",
+      "definitions": "The complex metric sphere of radius one about zero is the Euclidean unit circle. Functions on Fin d form its d-fold Cartesian product.",
+      "dependencies": "The standard topology on the complex plane supplies the sphere topology, and Mathlib supplies the subtype and product topologies.",
+      "hypotheses": "The metric sphere has the subspace topology and the function type has the product topology, as specified in the frozen definitions.",
+      "nonvacuity": "The constant map taking the value 1 on the complex unit circle gives a point for every retained dimension.",
+      "quantifiers": "For each fixed dimension d, a point in the torus assigns a circle point to every coordinate indexed by Fin d.",
+      "scope_and_credit": "The torus notation used by Lee–Lim–Nevo and the frozen manuscript describes the same product of circles and carries the stated topology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero labels the realization is empty by the sum constraint. The torus has a point, so there is no homeomorphism in that case.",
+      "clause": "homeomorphism-premise",
+      "conclusion": "Every finite triangulation of the torus is therefore subject to the claimed vertex lower bound.",
+      "definitions": "Homeomorph consists of a bijection with continuous forward and inverse maps. Nonempty states that such a map exists.",
+      "dependencies": "The homeomorphism uses the two specified Mathlib topologies. It yields the cohomology-ring correspondence relevant to the separate Conjecture 4.1.",
+      "hypotheses": "The geometric realization has the topology of the d-torus in the precise sense of a homeomorphism.",
+      "nonvacuity": "By the construction cited in Section 4 there is a genuine torus triangulation for every dimension quantified in the frozen question.",
+      "quantifiers": "For each eligible d and K, this premise asserts existence of a homeomorphism between the two specified spaces.",
+      "scope_and_credit": "Lutz Conjecture 21 as restated in Section 4 is the triangulation question. Lee–Lim–Nevo Conjecture 4.1 uses the broader cohomology-ring premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. At d = 5 the bound is 63. In natural-number arithmetic the subtraction is exact because the power of two is positive.",
+      "clause": "vertex-lower-bound",
+      "conclusion": "The positive target states exactly that the number of vertices is at least 2^(d+1) − 1. Writing that lower bound to the left of ≤ preserves the direction.",
+      "definitions": "The exponent is d + 1 and the subtraction follows exponentiation. The right side in Lean is n, the number of actual vertices.",
+      "dependencies": "The known construction supplies attainability in the source argument. The target itself is a universal natural-number inequality with topological premises.",
+      "hypotheses": "The frozen implication requires this inequality under the dimension, downward-closure, singleton and topological-homeomorphism premises.",
+      "nonvacuity": "Section 4 supplies an equality-size triangulation in each dimension, making the conjectured universal lower bound an exact minimum if established.",
+      "quantifiers": "The inequality is asserted for every retained dimension and each finite triangulation satisfying all the preceding premises.",
+      "scope_and_credit": "Kühnel and Lassmann constructed the equality-size comparison example and Lutz conjectured minimality. Theorem A of Lee–Lim–Nevo establishes dimension three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edb6c417a14bc07d7f162dd6947f0cbd288d8e21a190928a53ddf84db67308ef",
+  "repository": "lean4human/L4H-20261210-182448-6755-LutzConjecture21TorusDimAtLeastFive",
+  "reviewer_operation": "site-review-H6lqz9u4nycwN5EKaSpT0xKbH3govok6DwsRu8cKhgs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README fixes the entire retained implication. The six anchored clauses check the universal dimension and finite complex, the actual vertex set, the geometric realization, the torus topology, the existence of a homeomorphism, and the inclusive vertex lower bound. Section 4 of Lee–Lim–Nevo v1 explicitly identifies and restates Lutz Conjecture 21 and cites the construction attaining the proposed bound. The frozen question isolates dimensions at least five, with the existing construction supplying attainability in every such dimension.",
+  "source_digest": "7741bc420934c362228dd8b0fea3ddad5aac5b21ea945d0d5e1c5bb80761faec",
+  "target_id": "proposition"
+}
